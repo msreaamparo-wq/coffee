@@ -109,7 +109,7 @@ export function Menu() {
               <AnimatePresence mode="popLayout" initial={false}>
                 {visibleDrinks.map((drink) => (
                   <motion.li key={drink.id} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.45, ease: easePremium }}>
-                    <ProductCard drink={drink} onAdd={addToCart} />
+                    <ProductCard drink={drink} quantity={cart.find((line) => line.drink.id === drink.id)?.quantity ?? 0} onAdd={addToCart} />
                   </motion.li>
                 ))}
               </AnimatePresence>
