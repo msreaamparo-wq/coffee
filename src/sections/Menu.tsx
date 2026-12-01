@@ -125,7 +125,7 @@ export function Menu() {
           <section role="dialog" aria-modal="true" aria-labelledby="checkout-heading" className="h-full max-h-[94vh] w-full max-w-5xl overflow-y-auto rounded-none border border-espresso/10 bg-cream-light p-5 text-espresso shadow-2xl sm:rounded-3xl sm:p-8 lg:p-10">
             <div className="mx-auto flex max-w-4xl items-start justify-between gap-4">
               <div>
-                <p className="eyebrow text-coffee">REA COFFEE</p>
+                <p className="eyebrow text-coffee">REA'S COFFEE</p>
                 <h2 id="checkout-heading" className="mt-2 font-serif text-4xl font-normal">Your order</h2>
                 <p className="mt-2 text-sm text-espresso/60">Checkout as a guest. No sign-in required.</p>
               </div>
@@ -136,7 +136,7 @@ export function Menu() {
               <div className="mt-8 border-y border-espresso/15 py-8">
                 <p className="eyebrow text-coffee">ORDER RECEIVED</p>
                 <h3 className="mt-3 font-serif text-3xl">Thank you!</h3>
-                <p className="mt-3 text-sm leading-6 text-espresso/70">Your order has been sent to REA COFFEE. Keep this reference for your records:</p>
+                <p className="mt-3 text-sm leading-6 text-espresso/70">Your order has been sent to REA'S COFFEE. Keep this reference for your records:</p>
                 <p className="mt-3 break-all font-mono text-sm font-semibold">{orderReference}</p>
                 <button type="button" onClick={() => { setOrderReference(''); setCheckoutOpen(false) }} className="mt-7 h-12 rounded-full bg-espresso px-6 text-sm font-semibold text-cream">Continue browsing</button>
               </div>
