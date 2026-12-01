@@ -141,7 +141,7 @@ export function Menu() {
                 <button type="button" onClick={() => { setOrderReference(''); setCheckoutOpen(false) }} className="mt-7 h-12 rounded-full bg-espresso px-6 text-sm font-semibold text-cream">Continue browsing</button>
               </div>
             ) : (
-              {checkoutStep === 'cart' ? (
+              checkoutStep === 'cart' ? (
                 <div className="mt-8">
                   <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
                     <div>
@@ -221,7 +221,7 @@ export function Menu() {
                     <p className="mt-3 text-xs leading-5 text-espresso/50">No account needed. Your details are used only to process this order.</p>
                   </div>
                 </form>
-              )}
+              )
             )}
           </section>
         </div>
