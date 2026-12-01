@@ -82,7 +82,7 @@ async function authRequest<T>(
     )
   }
 
-  return payload as T
+  return payload as unknown as T
 }
 
 function toSession(response: AuthResponse): AuthSession | null {
