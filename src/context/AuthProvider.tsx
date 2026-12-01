@@ -106,6 +106,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async () => {
     try {
       await signOutFromSupabase(session)
+    } catch {
+      clearStoredSession()
     } finally {
       setSession(null)
     }
