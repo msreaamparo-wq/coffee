@@ -2,7 +2,7 @@
 
 **Brewed with Passion. Served with Purpose.**
 
-**Live site:** <https://kemengeek.github.io/Kemen-Coffee/>
+**Live site:** <https://msreaamparo-wq.github.io/coffee/>
 
 A premium, responsive coffee house website for KEMEN COFFEE, with an editorial visual identity and a real-time 3D coffee house experience.
 
