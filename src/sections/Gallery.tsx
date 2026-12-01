@@ -21,7 +21,7 @@ export function Gallery() {
           tone="dark"
           title={
             <>
-              Moments at <em className="font-normal italic">KEMEN.</em>
+              Moments at <em className="font-normal italic">REA.</em>
             </>
           }
         />
