@@ -78,7 +78,7 @@ export function MenuStage() {
       <SectionHeading
         id="menu-heading"
         index="02"
-        label="The Menu"
+        label="REA'S COFFEE MENU"
         tone="dark"
         title={
           <>
@@ -114,7 +114,7 @@ export function MenuStage() {
                 activeId === id ? 'bg-cream text-espresso' : 'text-cream hover:bg-cream/15',
               )}
             >
-              {name.replace('Kemen ', '')}
+              {name}
             </button>
           ))}
         </div>
