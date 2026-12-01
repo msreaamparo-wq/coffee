@@ -24,7 +24,7 @@ function AppContent(){
  const [showWebsite,setShowWebsite]=useState(false)
  const openAuth=()=>{const url=new URL(window.location.href);url.searchParams.set('auth','login');window.history.replaceState({},document.title,`${url.pathname}${url.search}${url.hash}`);setAuthOpen(true);window.scrollTo(0,0)}
  const closeAuth=()=>{const url=new URL(window.location.href);url.searchParams.delete('auth');window.history.replaceState({},document.title,`${url.pathname}${url.search}${url.hash}`);setAuthOpen(false);setRecoveryMode(false)}
- if(loading)return <div className="grid min-h-screen place-items-center bg-espresso-deep text-cream"><p className="eyebrow">KEMEN COFFEE · LOADING</p></div>
+ if(loading)return <div className="grid min-h-screen place-items-center bg-espresso-deep text-cream"><p className="eyebrow">REA COFFEE · LOADING</p></div>
  if(recoveryMode)return <AuthPage recovery onBack={closeAuth} onRecoveryComplete={()=>setRecoveryMode(false)}/>
  if(authOpen&&!user)return <AuthPage onBack={closeAuth}/>
  // Staff and owners can return to the public website without signing out.
