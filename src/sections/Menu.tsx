@@ -140,55 +140,67 @@ export function Menu() {
                 <button type="button" onClick={() => { setOrderReference(''); setCheckoutOpen(false) }} className="mt-7 h-12 rounded-full bg-espresso px-6 text-sm font-semibold text-cream">Continue browsing</button>
               </div>
             ) : (
-              <form onSubmit={placeOrder} className="mx-auto mt-7 max-w-4xl space-y-6">
-                <div className="space-y-3">
-                  {cart.length ? cart.map(({ drink, quantity }) => (
-                    <div key={drink.id} className="flex items-center justify-between gap-4 border-b border-espresso/10 pb-3">
-                      <div className="min-w-0">
-                        <p className="font-serif text-lg">{drink.name}</p>
-                        <p className="text-sm text-coffee">₱{drink.price} each</p>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-3">
-                        <button type="button" aria-label={`Remove one ${drink.name}`} onClick={() => changeQuantity(drink.id, -1)} className="grid size-8 place-items-center rounded-full border border-espresso/20">−</button>
-                        <span className="w-4 text-center text-sm tabular-nums">{quantity}</span>
-                        <button type="button" aria-label={`Add one ${drink.name}`} onClick={() => changeQuantity(drink.id, 1)} className="grid size-8 place-items-center rounded-full border border-espresso/20">＋</button>
-                      </div>
-                      <p className="w-20 shrink-0 text-right text-sm font-semibold tabular-nums">₱{drink.price * quantity}</p>
-                    </div>
-                  )) : <p className="rounded-xl bg-beige/40 p-5 text-sm text-espresso/65">Your cart is empty. Close this window and add a drink from the menu.</p>}
-                  <div className="flex justify-between pt-2 text-base font-semibold"><span>Total</span><span>₱{total.toLocaleString('en-PH')}</span></div>
-                </div>
-
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <label className="block text-sm font-semibold">Your name
-                    <input required minLength={2} maxLength={120} value={customerName} onChange={(event) => setCustomerName(event.target.value)} placeholder="Full name" className="mt-2 h-12 w-full border-b border-espresso/25 bg-transparent px-1 font-normal outline-none focus:border-coffee" />
-                  </label>
-                  <label className="block text-sm font-semibold">Contact number
-                    <input required minLength={7} maxLength={30} type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="09XX XXX XXXX" className="mt-2 h-12 w-full border-b border-espresso/25 bg-transparent px-1 font-normal outline-none focus:border-coffee" />
-                  </label>
-                </div>
-
-                <fieldset>
-                  <legend className="mb-3 text-sm font-semibold">How would you like to receive your order?</legend>
-                  <div className="grid grid-cols-2 gap-3">
-                    <button type="button" onClick={() => setFulfillment('pickup')} className={cn('h-12 rounded-full border text-sm font-semibold', fulfillment === 'pickup' ? 'border-espresso bg-espresso text-cream' : 'border-espresso/25')}>Pickup</button>
-                    <button type="button" onClick={() => setFulfillment('delivery')} className={cn('h-12 rounded-full border text-sm font-semibold', fulfillment === 'delivery' ? 'border-espresso bg-espresso text-cream' : 'border-espresso/25')}>Delivery</button>
+              <form onSubmit={placeOrder} className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.85fr)] lg:items-start">
+                <div className="space-y-7">
+                  <div>
+                    <p className="eyebrow text-coffee">01 · CUSTOMER DETAILS</p>
+                    <h3 className="mt-2 font-serif text-2xl">Who is placing the order?</h3>
                   </div>
-                </fieldset>
-
-                {fulfillment === 'delivery' && (
-                  <label className="block text-sm font-semibold">Delivery address
-                    <textarea required minLength={8} maxLength={500} value={address} onChange={(event) => setAddress(event.target.value)} placeholder="House number, street, barangay, town" rows={2} className="mt-2 w-full resize-y border-b border-espresso/25 bg-transparent px-1 py-3 font-normal outline-none focus:border-coffee" />
+                  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                    <label className="block text-sm font-semibold">Full name
+                      <input required minLength={2} maxLength={120} value={customerName} onChange={(event) => setCustomerName(event.target.value)} placeholder="Enter your name" className="mt-2 h-12 w-full rounded-xl border border-espresso/15 bg-white/55 px-4 font-normal outline-none transition focus:border-coffee" />
+                    </label>
+                    <label className="block text-sm font-semibold">Contact number
+                      <input required minLength={7} maxLength={30} type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="09XX XXX XXXX" className="mt-2 h-12 w-full rounded-xl border border-espresso/15 bg-white/55 px-4 font-normal outline-none transition focus:border-coffee" />
+                    </label>
+                  </div>
+                  <fieldset>
+                    <legend className="mb-3 text-sm font-semibold">02 · HOW WILL YOU RECEIVE IT?</legend>
+                    <div className="grid grid-cols-2 gap-3">
+                      <button type="button" onClick={() => setFulfillment('pickup')} aria-pressed={fulfillment === 'pickup'} className={cn('h-12 rounded-xl border text-sm font-semibold transition-colors', fulfillment === 'pickup' ? 'border-espresso bg-espresso text-cream' : 'border-espresso/20 bg-white/40 hover:border-espresso/50')}>Pickup</button>
+                      <button type="button" onClick={() => setFulfillment('delivery')} aria-pressed={fulfillment === 'delivery'} className={cn('h-12 rounded-xl border text-sm font-semibold transition-colors', fulfillment === 'delivery' ? 'border-espresso bg-espresso text-cream' : 'border-espresso/20 bg-white/40 hover:border-espresso/50')}>Delivery</button>
+                    </div>
+                  </fieldset>
+                  {fulfillment === 'delivery' && (
+                    <label className="block text-sm font-semibold">Delivery address
+                      <textarea required minLength={8} maxLength={500} value={address} onChange={(event) => setAddress(event.target.value)} placeholder="House number, street, barangay, town" rows={3} className="mt-2 w-full rounded-xl border border-espresso/15 bg-white/55 px-4 py-3 font-normal outline-none focus:border-coffee" />
+                    </label>
+                  )}
+                  <label className="block text-sm font-semibold">Order notes <span className="font-normal text-espresso/50">(optional)</span>
+                    <textarea maxLength={500} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Special instructions or preferences" rows={3} className="mt-2 w-full rounded-xl border border-espresso/15 bg-white/55 px-4 py-3 font-normal outline-none focus:border-coffee" />
                   </label>
-                )}
-                <label className="block text-sm font-semibold">Order notes <span className="font-normal text-espresso/50">(optional)</span>
-                  <textarea maxLength={500} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Any preferences or instructions?" rows={2} className="mt-2 w-full resize-y border-b border-espresso/25 bg-transparent px-1 py-3 font-normal outline-none focus:border-coffee" />
-                </label>
-                {error && <p role="alert" className="border-l-2 border-red-700 pl-3 text-sm text-red-800">{error}</p>}
-                <button type="submit" disabled={!cart.length || submitting} className="h-13 w-full rounded-full bg-espresso px-6 text-sm font-semibold text-cream transition-colors hover:bg-coffee disabled:cursor-not-allowed disabled:opacity-50">
-                  {submitting ? 'Sending your order…' : `Place order · ₱${total.toLocaleString('en-PH')}`}
-                </button>
-                <p className="text-center text-xs leading-5 text-espresso/50">Your details are used only to process this order. No account is created.</p>
+                </div>
+
+                <aside className="rounded-2xl border border-espresso/10 bg-beige/35 p-5 sm:p-6">
+                  <p className="eyebrow text-coffee">03 · REVIEW</p>
+                  <h3 className="mt-2 font-serif text-2xl">Order summary</h3>
+                  <p className="mt-1 text-sm text-espresso/55">{itemCount} {itemCount === 1 ? 'item' : 'items'} in your order</p>
+                  <div className="mt-5 divide-y divide-espresso/10">
+                    {cart.length ? cart.map(({ drink, quantity }) => (
+                      <div key={drink.id} className="flex items-center justify-between gap-3 py-4 first:pt-0">
+                        <div className="min-w-0 flex-1">
+                          <p className="font-semibold leading-snug">{drink.name}</p>
+                          <p className="mt-1 text-sm text-coffee">₱{drink.price} each</p>
+                          <p className="mt-1 text-sm font-semibold tabular-nums">₱{(drink.price * quantity).toLocaleString('en-PH')}</p>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-2 rounded-full border border-espresso/15 bg-white/65 p-1">
+                          <button type="button" aria-label={`Remove one ${drink.name}`} onClick={() => changeQuantity(drink.id, -1)} className="grid size-8 place-items-center rounded-full hover:bg-beige">−</button>
+                          <span className="w-5 text-center text-sm font-semibold tabular-nums">{quantity}</span>
+                          <button type="button" aria-label={`Add one ${drink.name}`} onClick={() => changeQuantity(drink.id, 1)} className="grid size-8 place-items-center rounded-full hover:bg-beige">＋</button>
+                        </div>
+                      </div>
+                    )) : <p className="py-5 text-sm text-espresso/65">Your order is empty. Close checkout and add a drink from the menu.</p>}
+                  </div>
+                  <div className="mt-2 flex items-center justify-between border-t border-espresso/15 pt-5">
+                    <span className="font-semibold">Total</span>
+                    <span className="font-serif text-2xl tabular-nums">₱{total.toLocaleString('en-PH')}</span>
+                  </div>
+                  {error && <p role="alert" className="mt-4 border-l-2 border-red-700 pl-3 text-sm text-red-800">{error}</p>}
+                  <button type="submit" disabled={!cart.length || submitting} className="mt-5 h-13 w-full rounded-full bg-espresso px-6 text-sm font-semibold text-cream transition-colors hover:bg-coffee disabled:cursor-not-allowed disabled:opacity-50">
+                    {submitting ? 'Sending your order…' : 'Confirm and place order'}
+                  </button>
+                  <p className="mt-3 text-center text-xs leading-5 text-espresso/50">No account needed. Your details are used only to process this order.</p>
+                </aside>
               </form>
             )}
           </section>
