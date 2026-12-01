@@ -22,7 +22,7 @@ export function About() {
         />
         <Reveal delay={0.1}>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-pretty text-cream/90">
-            At KEMEN COFFEE, we believe great coffee is more than a drink. It’s an experience worth
+            At REA COFFEE, we believe great coffee is more than a drink. It’s an experience worth
             sharing. From carefully selected beans to thoughtfully crafted beverages, every cup is
             made to inspire your day.
           </p>
