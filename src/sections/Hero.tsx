@@ -17,7 +17,7 @@ export function Hero() {
       id="home"
       data-scene-stage
       data-theme="dark"
-      aria-label="Welcome to KEMEN COFFEE"
+      aria-label="Welcome to REA COFFEE"
       className="relative isolate flex h-svh min-h-[40rem] items-end overflow-hidden text-cream"
     >
       <div
@@ -62,7 +62,7 @@ export function Hero() {
         >
           <p className="mt-7 max-w-xl text-[1.05rem] leading-relaxed text-pretty text-cream/90 md:text-lg">
             Discover the perfect balance of rich flavors, warm moments, and exceptional coffee at
-            KEMEN COFFEE.
+            REA COFFEE.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <LinkButton href="#menu" showArrow>
