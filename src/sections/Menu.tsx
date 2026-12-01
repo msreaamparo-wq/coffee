@@ -85,27 +85,27 @@ export function Menu() {
       <MenuStage />
       <div className="section-pad rounded-t-[2rem] bg-cream/(--section-veil) md:rounded-t-[3rem]">
         <div className="container-x relative z-10">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter drinks by category">
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-espresso/10 pb-5">
+            <div className="flex flex-wrap gap-1" role="group" aria-label="Filter drinks by category">
               {menuFilters.map(({ value, label }) => {
                 const active = activeFilter === value
                 return (
                   <button key={value} type="button" aria-pressed={active} onClick={() => setActiveFilter(value)}
-                    className={cn('relative isolate h-11 rounded-full px-4 text-sm font-semibold transition-colors', active ? 'bg-espresso text-cream' : 'text-espresso hover:bg-espresso/8')}>
+                    className={cn('relative isolate h-9 rounded-full px-3.5 text-xs font-semibold transition-colors', active ? 'bg-espresso text-cream' : 'text-espresso/65 hover:bg-espresso/5 hover:text-espresso')}>
                     {label}
                   </button>
                 )
               })}
             </div>
             <button type="button" onClick={() => { setCheckoutStep('cart'); setCheckoutOpen(true) }}
-              className="inline-flex h-11 items-center gap-3 rounded-full bg-espresso px-5 text-sm font-semibold text-cream transition-colors hover:bg-coffee">
-              Your order <span className="grid size-6 place-items-center rounded-full bg-cream text-xs text-espresso">{itemCount}</span>
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-espresso/20 px-4 text-xs font-semibold text-espresso transition-colors hover:border-espresso hover:bg-espresso hover:text-cream">
+              Your order <span className="grid size-5 place-items-center rounded-full bg-espresso/10 text-[0.65rem] text-current">{itemCount}</span>
             </button>
           </div>
 
           <p aria-live="polite" className="sr-only">Showing {visibleDrinks.length} drinks</p>
           <Reveal delay={0.1}>
-            <motion.ul layout className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            <motion.ul layout className="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               <AnimatePresence mode="popLayout" initial={false}>
                 {visibleDrinks.map((drink) => (
                   <motion.li key={drink.id} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.45, ease: easePremium }}>
@@ -116,7 +116,7 @@ export function Menu() {
             </motion.ul>
           </Reveal>
 
-          <p className="mt-14 text-sm text-coffee">Choose your drinks, then place an order as a guest. No account or password needed.</p>
+          <p className="mt-10 border-t border-espresso/10 pt-5 text-xs text-espresso/50">Add your favourites to begin an order.</p>
         </div>
       </div>
 
