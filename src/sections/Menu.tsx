@@ -120,9 +120,9 @@ export function Menu() {
       </div>
 
       {checkoutOpen && (
-        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-espresso/55 p-0 backdrop-blur-sm sm:items-center sm:p-5" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCheckoutOpen(false) }}>
-          <section role="dialog" aria-modal="true" aria-labelledby="checkout-heading" className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-cream-light p-6 text-espresso shadow-2xl sm:rounded-3xl sm:p-9">
-            <div className="flex items-start justify-between gap-4">
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-espresso/75 p-0 backdrop-blur-md sm:p-5" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCheckoutOpen(false) }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="checkout-heading" className="h-full max-h-[94vh] w-full max-w-5xl overflow-y-auto rounded-none border border-espresso/10 bg-cream-light p-5 text-espresso shadow-2xl sm:rounded-3xl sm:p-8 lg:p-10">
+            <div className="mx-auto flex max-w-4xl items-start justify-between gap-4">
               <div>
                 <p className="eyebrow text-coffee">KEMEN COFFEE</p>
                 <h2 id="checkout-heading" className="mt-2 font-serif text-4xl font-normal">Your order</h2>
@@ -140,7 +140,7 @@ export function Menu() {
                 <button type="button" onClick={() => { setOrderReference(''); setCheckoutOpen(false) }} className="mt-7 h-12 rounded-full bg-espresso px-6 text-sm font-semibold text-cream">Continue browsing</button>
               </div>
             ) : (
-              <form onSubmit={placeOrder} className="mt-7 space-y-6">
+              <form onSubmit={placeOrder} className="mx-auto mt-7 max-w-4xl space-y-6">
                 <div className="space-y-3">
                   {cart.length ? cart.map(({ drink, quantity }) => (
                     <div key={drink.id} className="flex items-center justify-between gap-4 border-b border-espresso/10 pb-3">
