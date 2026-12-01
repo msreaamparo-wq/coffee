@@ -81,3 +81,13 @@ export async function getStaffOrders(session:AuthSession):Promise<OrderRecord[]>
 export async function updateOrderStatus(session:AuthSession,id:string,status:string){
   await request(`${SUPABASE_URL}/rest/v1/orders?id=eq.${encodeURIComponent(id)}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status})},session.access_token)
 }
+
+export async function sendPasswordRecovery(email:string){
+  const redirectTo=`${window.location.origin}${window.location.pathname}?auth=login`
+  await request(`${SUPABASE_URL}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`,
+    {method:'POST',body:JSON.stringify({email})})
+}
+export async function updateUserPassword(session:AuthSession,password:string){
+  await request(`${SUPABASE_URL}/auth/v1/user`,
+    {method:'PUT',body:JSON.stringify({password})},session.access_token)
+}
