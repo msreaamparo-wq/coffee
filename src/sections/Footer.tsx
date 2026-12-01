@@ -18,7 +18,7 @@ export function Footer() {
       <div className="container-x py-20 lg:py-28">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-6 lg:col-span-7">
-            <a href="#home" aria-label="KEMEN COFFEE home" className="inline-flex min-h-11 items-center">
+            <a href="#home" aria-label="REA COFFEE home" className="inline-flex min-h-11 items-center">
               <Wordmark className="[&>span:first-child]:text-[clamp(2.5rem,6vw,4.5rem)] [&>span:last-child]:text-sm" />
             </a>
             <p className="mt-6 font-serif text-2xl leading-snug font-light text-beige italic">
@@ -63,7 +63,7 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col gap-3 border-t border-cream/15 pt-6 text-sm text-cream/70 md:flex-row md:justify-between">
-          <p>© {new Date().getFullYear()} KEMEN COFFEE. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} REA COFFEE. All rights reserved.</p>
           <p>
             Demo website with sample content. Photography from Unsplash and Wikimedia Commons.
             Video from Mixkit.
