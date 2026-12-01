@@ -4,7 +4,7 @@ import type { ContactDetail, SocialLink } from '../types'
 
 export const contactDetails: ContactDetail[] = [
   { label: 'Location', value: 'Cebu City, Philippines', icon: MapPin },
-  { label: 'Email', value: 'hello@kemencoffee.example', icon: Mail },
+  { label: 'Email', value: 'hello@rea.example', icon: Mail },
   { label: 'Business Hours', value: '8:00 AM – 10:00 PM', icon: Clock },
 ]
 
