@@ -17,7 +17,7 @@ export const menuFilters: MenuFilterOption[] = [
 export const drinks: Drink[] = [
   {
     id: 'signature-latte',
-    name: 'REA's Signature Latte',
+    name: "REA's Signature Latte",
     price: 165,
     description: 'Our house espresso folded into silky steamed milk.',
     notes: 'Caramel, cocoa, toasted hazelnut',
