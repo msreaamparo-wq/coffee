@@ -41,7 +41,7 @@ function AppContent() {
     url.searchParams.set('auth', mode)
     window.history.replaceState({}, document.title, `${url.pathname}${url.search}${url.hash}`)
     setAuthMode(mode)
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    window.scrollTo(0, 0)
   }
 
   const closeAuth = () => {
