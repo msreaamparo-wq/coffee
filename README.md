@@ -1,10 +1,10 @@
-# KEMEN COFFEE
+# REA COFFEE
 
 **Brewed with Passion. Served with Purpose.**
 
 **Live site:** <https://msreaamparo-wq.github.io/coffee/>
 
-A premium, responsive coffee house website for KEMEN COFFEE, with an editorial visual identity and a real-time 3D coffee house experience.
+A premium, responsive coffee house website for REA COFFEE, with an editorial visual identity and a real-time 3D coffee house experience.
 
 The site includes working email/password authentication powered by Supabase Auth. User accounts are managed by Supabase; the public website itself remains hosted on GitHub Pages. Menu items, prices, reviews, and contact details are still sample content, and the contact form remains a front-end demo.
 
@@ -102,7 +102,7 @@ To change copy, prices, or images, edit the files in `src/data/`. Brand colors, 
 
 ## Photography
 
-Photos are stored locally in several sizes. They are stock images used as sample content and do not show a real KEMEN COFFEE location.
+Photos are stored locally in several sizes. They are stock images used as sample content and do not show a real REA COFFEE location.
 
 Unsplash images are used under the [Unsplash License](https://unsplash.com/license).
 
