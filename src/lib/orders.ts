@@ -19,15 +19,18 @@ export interface GuestOrder {
 }
 
 export async function submitGuestOrder(order: GuestOrder): Promise<string> {
+  // Generate the reference client-side so checkout does not need SELECT access
+  // to the private orders table just to receive an order ID.
+  const orderId = crypto.randomUUID()
   const response = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
     method: 'POST',
     headers: {
       apikey: SUPABASE_KEY,
       Authorization: `Bearer ${SUPABASE_KEY}`,
       'Content-Type': 'application/json',
-      Prefer: 'return=representation',
+      Prefer: 'return=minimal',
     },
-    body: JSON.stringify(order),
+    body: JSON.stringify({ ...order, id: orderId }),
   })
 
   const result = await response.json().catch(() => null)
@@ -36,5 +39,5 @@ export async function submitGuestOrder(order: GuestOrder): Promise<string> {
     throw new Error(message)
   }
 
-  return Array.isArray(result) && result[0]?.id ? result[0].id : 'submitted'
+  return orderId
 }
