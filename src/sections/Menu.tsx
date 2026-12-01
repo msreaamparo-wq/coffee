@@ -83,7 +83,7 @@ export function Menu() {
     <section id="menu" aria-labelledby="menu-heading">
       <MenuStage />
       <div className="section-pad rounded-t-[2rem] bg-cream/(--section-veil) md:rounded-t-[3rem]">
-        <div className="container-x">
+        <div className="container-x relative z-10">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter drinks by category">
               {menuFilters.map(({ value, label }) => {
