@@ -173,7 +173,7 @@ export default function CupScene({ body = '#ffffff', accent = '#2f5d46' }: { bod
       <Canvas
         dpr={[1, 1.5]}
         frameloop="demand"
-        camera={{ position: [0, 2.3, 6.6], fov: 30 }}
+        camera={{ position: [0, 3.4, 9.6], fov: 28 }}
         gl={{ antialias: true, powerPreference: 'low-power', alpha: true }}
         onCreated={({ invalidate: inv }: { invalidate: () => void }) => (invalidate.current = inv)}
       >
