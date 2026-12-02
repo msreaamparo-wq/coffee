@@ -121,7 +121,7 @@ function Cup({ body, accent }: { body: string; accent: string }) {
   })
 
   return (
-    <group ref={group} position={[0, -0.75, 0]}>
+    <group ref={group} position={[0, -0.45, 0]}>
       <mesh geometry={geometry.saucer}>
         <meshStandardMaterial color={body} roughness={0.32} metalness={0.02} side={THREE.DoubleSide} />
       </mesh>
@@ -173,7 +173,7 @@ export default function CupScene({ body = '#ffffff', accent = '#2f5d46' }: { bod
       <Canvas
         dpr={[1, 1.5]}
         frameloop="demand"
-        camera={{ position: [0, 1.6, 4.6], fov: 34 }}
+        camera={{ position: [0, 2.3, 6.6], fov: 30 }}
         gl={{ antialias: true, powerPreference: 'low-power', alpha: true }}
         onCreated={({ invalidate: inv }: { invalidate: () => void }) => (invalidate.current = inv)}
       >
