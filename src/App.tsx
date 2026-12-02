@@ -1,33 +1,113 @@
-import { useState } from 'react'
-import { MotionConfig } from 'motion/react'
-import { AuthPage } from './components/AuthPage'
-import { StaffDashboard } from './components/StaffDashboard'
-import { BackToTop } from './components/BackToTop'
-import { Navbar } from './components/Navbar'
-import { SceneBackdrop } from './components/SceneBackdrop'
-import { SceneProvider } from './components/SceneProvider'
-import { ToastProvider } from './components/ToastProvider'
-import { AuthProvider,useAuth } from './context/AuthProvider'
+import { useCallback, useEffect, useState } from 'react'
+import { CartDrawer } from './components/CartDrawer'
+import { Header } from './components/Header'
+import { TrackOrder } from './components/TrackOrder'
+import { AuthProvider, useAuth } from './context/AuthProvider'
+import { CartProvider } from './context/CartProvider'
+import { fetchMenu, type MenuItem } from './lib/menu'
 import { About } from './sections/About'
-import { Contact } from './sections/Contact'
-import { Experience } from './sections/Experience'
 import { Footer } from './sections/Footer'
-import { Gallery } from './sections/Gallery'
 import { Hero } from './sections/Hero'
+import { HowItWorks } from './sections/HowItWorks'
 import { Menu } from './sections/Menu'
-import { Testimonials } from './sections/Testimonials'
-export default function App(){return <MotionConfig reducedMotion="user"><AuthProvider><AppContent/></AuthProvider></MotionConfig>}
-function AppContent(){
- const {loading,user,role}=useAuth()
- const [authOpen,setAuthOpen]=useState(()=>new URLSearchParams(window.location.search).get('auth')==='login')
- const [recoveryMode,setRecoveryMode]=useState(()=>new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery')
- const [showWebsite,setShowWebsite]=useState(false)
- const openAuth=()=>{const url=new URL(window.location.href);url.searchParams.set('auth','login');window.history.replaceState({},document.title,`${url.pathname}${url.search}${url.hash}`);setAuthOpen(true);window.scrollTo(0,0)}
- const closeAuth=()=>{const url=new URL(window.location.href);url.searchParams.delete('auth');window.history.replaceState({},document.title,`${url.pathname}${url.search}${url.hash}`);setAuthOpen(false);setRecoveryMode(false)}
- if(loading)return <div className="grid min-h-screen place-items-center bg-espresso-deep text-cream"><p className="eyebrow">REA'S COFFEE · LOADING</p></div>
- if(recoveryMode)return <AuthPage recovery onBack={closeAuth} onRecoveryComplete={()=>setRecoveryMode(false)}/>
- if(authOpen&&!user)return <AuthPage onBack={closeAuth}/>
- // Staff and owners can return to the public website without signing out.
- if(user&&(role==='admin'||role==='staff')&&!showWebsite)return <StaffDashboard onHome={()=>{setShowWebsite(true);window.scrollTo(0,0)}}/>
- return <SceneProvider><ToastProvider><SceneBackdrop/><a href="#main" className="sr-only rounded-full bg-cream px-5 py-3 text-sm font-semibold text-espresso focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]">Skip to content</a><Navbar onOpenAuth={openAuth} authLoading={loading}/><main id="main" tabIndex={-1}><Hero/><About/><Menu/><Experience/><Gallery/><Testimonials/><Contact/></main><Footer/><BackToTop/></ToastProvider></SceneProvider>
+import { Visit } from './sections/Visit'
+import { Dashboard } from './team/Dashboard'
+import { NewPassword } from './team/NewPassword'
+import { TeamLogin } from './team/TeamLogin'
+
+type View = 'site' | 'team' | 'reset'
+
+function readView(): View {
+  const team = new URLSearchParams(window.location.search).get('team')
+  if (team === 'reset' || new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery') return 'reset'
+  return team !== null ? 'team' : 'site'
+}
+
+function setUrl(view: View) {
+  const search = view === 'site' ? '' : view === 'reset' ? '?team=reset' : '?team'
+  window.history.pushState({}, '', window.location.pathname + search)
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <CartProvider>
+        <Root />
+      </CartProvider>
+    </AuthProvider>
+  )
+}
+
+function Root() {
+  const { loading, member } = useAuth()
+  const [view, setView] = useState<View>(readView)
+
+  useEffect(() => {
+    const onPop = () => setView(readView())
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  const go = useCallback((next: View) => {
+    setUrl(next)
+    setView(next)
+    window.scrollTo(0, 0)
+  }, [])
+
+  if (loading && view !== 'site') {
+    return <div className="grid min-h-dvh place-items-center bg-mist text-sm text-ink-soft">Loading…</div>
+  }
+  if (view === 'reset') return <NewPassword onDone={() => go('team')} />
+  if (view === 'team') return member ? <Dashboard onWebsite={() => go('site')} /> : <TeamLogin onBack={() => go('site')} />
+  return <Website onTeam={() => go('team')} />
+}
+
+function Website({ onTeam }: { onTeam: () => void }) {
+  const [items, setItems] = useState<MenuItem[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [tracking, setTracking] = useState<{ open: boolean; initial?: { code: string; phone: string } }>({ open: false })
+
+  const load = useCallback(async () => {
+    setLoading(true)
+    try {
+      setItems(await fetchMenu())
+      setError('')
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Please check your connection.')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    void load()
+    // Pick up "sold out" changes from the counter without a page refresh.
+    const id = window.setInterval(() => document.visibilityState === 'visible' && void fetchMenu().then(setItems).catch(() => {}), 60000)
+    return () => window.clearInterval(id)
+  }, [load])
+
+  const openTrack = () => setTracking({ open: true })
+
+  return (
+    <>
+      <a
+        href="#menu"
+        className="sr-only z-[60] rounded-full bg-ink px-4 py-2 text-sm text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Skip to the menu
+      </a>
+      <Header onTrack={openTrack} />
+      <main>
+        <Hero onTrack={openTrack} />
+        <Menu items={items} loading={loading} error={error} onRetry={load} />
+        <HowItWorks />
+        <About />
+        <Visit />
+      </main>
+      <Footer onTeam={onTeam} />
+      <CartDrawer onTrack={(code, phone) => setTracking({ open: true, initial: { code, phone } })} />
+      <TrackOrder open={tracking.open} initial={tracking.initial} onClose={() => setTracking({ open: false })} />
+    </>
+  )
 }
