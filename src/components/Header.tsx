@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Menu as MenuIcon, ShoppingBag, X } from 'lucide-react'
+import { LogIn, Menu as MenuIcon, ShoppingBag, X } from 'lucide-react'
 import { useCart } from '../context/CartProvider'
 import { openStatus } from '../data/shop'
 import { cx } from '../lib/format'
@@ -11,7 +11,7 @@ const links = [
   { href: '#visit', label: 'Visit us' },
 ]
 
-export function Header({ onTrack }: { onTrack: () => void }) {
+export function Header({ onTrack, onTeam }: { onTrack: () => void; onTeam: () => void }) {
   const { count, setOpen } = useCart()
   const [navOpen, setNavOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -50,8 +50,14 @@ export function Header({ onTrack }: { onTrack: () => void }) {
           {status.label}
         </span>
         <button
+          onClick={onTeam}
+          className="btn btn-ghost ml-auto hidden h-10 px-4 md:inline-flex lg:ml-0"
+        >
+          <LogIn size={16} /> Staff login
+        </button>
+        <button
           onClick={() => setOpen(true)}
-          className="btn btn-primary ml-auto lg:ml-0"
+          className="btn btn-primary ml-auto md:ml-0"
           aria-label={`Open your order, ${count} item${count === 1 ? '' : 's'}`}
         >
           <ShoppingBag size={17} />
@@ -86,6 +92,15 @@ export function Header({ onTrack }: { onTrack: () => void }) {
             className="py-3 text-left text-base font-medium"
           >
             Track order
+          </button>
+          <button
+            onClick={() => {
+              setNavOpen(false)
+              onTeam()
+            }}
+            className="flex items-center gap-2 py-3 text-left text-base font-medium"
+          >
+            <LogIn size={17} /> Staff and owner login
           </button>
           <p className={cx('pt-2 text-sm', status.open ? 'text-leaf' : 'text-ink-soft')}>{status.label}</p>
         </nav>
