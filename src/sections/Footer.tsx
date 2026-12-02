@@ -1,74 +1,40 @@
-import { Wordmark } from '../components/Wordmark'
-import { socialLinks } from '../data/contact'
-import { navLinks } from '../data/navigation'
-import { useToast } from '../hooks/useToast'
+import { Logo } from '../components/Logo'
+import { openStatus, shop } from '../data/shop'
 
-export function Footer() {
-  const showToast = useToast()
-
-  const handleSocialClick = (label: string) => {
-    showToast({
-      title: `${label} link coming soon`,
-      description: 'Social links are placeholders until the real profiles are added.',
-    })
-  }
-
+export function Footer({ onTeam }: { onTeam: () => void }) {
   return (
-    <footer data-theme="dark" className="bg-charcoal text-cream">
-      <div className="container-x py-20 lg:py-28">
-        <div className="grid gap-14 md:grid-cols-12">
-          <div className="md:col-span-6 lg:col-span-7">
-            <a href="#home" aria-label="REA'S COFFEE home" className="inline-flex min-h-11 items-center">
-              <Wordmark className="[&>span:first-child]:text-[clamp(2.5rem,6vw,4.5rem)] [&>span:last-child]:text-sm" />
-            </a>
-            <p className="mt-6 font-serif text-2xl leading-snug font-light text-beige italic">
-              <span className="block">Brewed with Passion.</span>
-              <span className="block">Served with Purpose.</span>
-            </p>
-          </div>
-
-          <nav aria-label="Footer" className="md:col-span-3 lg:col-span-2 lg:col-start-9">
-            <h2 className="eyebrow text-beige">Explore</h2>
-            <ul className="mt-3">
-              {navLinks.map(({ id, label }) => (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    className="inline-flex min-h-11 min-w-11 items-center text-cream/85 transition-colors hover:text-white"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="md:col-span-3 lg:col-span-2">
-            <h2 className="eyebrow text-beige">Follow</h2>
-            <ul className="mt-5 flex gap-2">
-              {socialLinks.map(({ label, icon: Icon }) => (
-                <li key={label}>
-                  <button
-                    type="button"
-                    onClick={() => handleSocialClick(label)}
-                    aria-label={`${label} (placeholder link)`}
-                    className="grid size-11 place-items-center rounded-full border border-cream/25 transition-colors duration-300 hover:bg-cream hover:text-espresso"
-                  >
-                    <Icon className="size-[1.15rem]" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-16 flex flex-col gap-3 border-t border-cream/15 pt-6 text-sm text-cream/70 md:flex-row md:justify-between">
-          <p>© {new Date().getFullYear()} REA'S COFFEE. All rights reserved.</p>
-          <p>
-            Demo website with sample content. Photography from Unsplash and Wikimedia Commons.
-            Video from Mixkit.
+    <footer className="bg-ink text-white/75">
+      <div className="wrap flex flex-col gap-8 py-12 md:flex-row md:items-end md:justify-between">
+        <div>
+          <Logo light />
+          <p className="mt-4 max-w-sm text-sm">
+            {shop.address}. {openStatus().hours}.
           </p>
         </div>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <a href="#menu" className="hover:text-white">
+            Menu
+          </a>
+          <a href="#visit" className="hover:text-white">
+            Visit us
+          </a>
+          {shop.facebook && (
+            <a href={shop.facebook} className="hover:text-white" target="_blank" rel="noreferrer">
+              Facebook
+            </a>
+          )}
+          {shop.instagram && (
+            <a href={shop.instagram} className="hover:text-white" target="_blank" rel="noreferrer">
+              Instagram
+            </a>
+          )}
+          <button onClick={onTeam} className="hover:text-white">
+            Team login
+          </button>
+        </div>
+      </div>
+      <div className="wrap border-t border-white/10 py-5 text-xs text-white/50">
+        &copy; {new Date().getFullYear()} {shop.name}. Some food photos from Unsplash.
       </div>
     </footer>
   )
