@@ -97,7 +97,7 @@ function Website({ onTeam }: { onTeam: () => void }) {
       >
         Skip to the menu
       </a>
-      <Header onTrack={openTrack} />
+      <Header onTrack={openTrack} onTeam={onTeam} />
       <main>
         <Hero onTrack={openTrack} />
         <Menu items={items} loading={loading} error={error} onRetry={load} />
