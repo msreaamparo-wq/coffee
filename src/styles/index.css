@@ -1,102 +1,47 @@
 @import 'tailwindcss';
 
+/* Rea's Coffee & Kitchen
+   Bottle-green ink, calamansi yellow for the things you should notice (prices, best sellers, the order button count),
+   tablea brown for the coffee itself. Plain white paper so the food photos do the talking. */
 @theme {
-  --color-espresso: #3b241c;
-  --color-espresso-deep: #24140f;
-  --color-coffee: #6f4e37;
-  --color-cream: #f5ebdd;
-  --color-cream-light: #fbf6ee;
-  --color-beige: #d8c3a5;
-  --color-charcoal: #1c1c1c;
+  --color-ink: #17241d;
+  --color-ink-soft: #4a5a51;
+  --color-leaf: #2f5d46;
+  --color-leaf-dark: #244a37;
+  --color-mist: #f1f4f0;
+  --color-line: #dce3dd;
+  --color-calamansi: #f2c230;
+  --color-calamansi-soft: #fdf4d3;
+  --color-tablea: #6b4430;
+  --color-chili: #b3261e;
 
-  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --font-sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-photo: 14px;
+  --radius-panel: 20px;
 
-  --shadow-soft: 0 24px 56px -32px rgb(59 36 28 / 0.38);
-  --shadow-lift: 0 36px 72px -30px rgb(59 36 28 / 0.55);
-
-  --animate-stamp: stamp-rotate 36s linear infinite;
-  --animate-scroll-cue: scroll-cue 2.6s var(--ease-premium) infinite;
-
-  @keyframes stamp-rotate {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes scroll-cue {
-    0% {
-      transform: scaleY(0);
-      transform-origin: top;
-    }
-    45% {
-      transform: scaleY(1);
-      transform-origin: top;
-    }
-    55% {
-      transform: scaleY(1);
-      transform-origin: bottom;
-    }
-    100% {
-      transform: scaleY(0);
-      transform-origin: bottom;
-    }
-  }
+  --shadow-sheet: 0 -12px 40px -16px rgb(23 36 29 / 0.28);
+  --shadow-pop: 0 18px 40px -20px rgb(23 36 29 / 0.35);
 }
 
-@utility container-x {
-  @apply mx-auto w-full max-w-[1360px] px-6 md:px-10 lg:px-14;
+@utility wrap {
+  @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
 }
 
-@utility section-pad {
-  @apply py-24 md:py-32 lg:py-40;
-}
-
-@utility eyebrow {
-  @apply font-sans text-[0.7rem] font-semibold tracking-[0.26em] uppercase;
-}
-
-@utility display-heading {
-  @apply font-serif font-light tracking-[-0.02em] text-balance;
-}
-
-@property --section-veil {
-  syntax: '<percentage>';
-  inherits: true;
-  initial-value: 87%;
+@utility heading {
+  @apply font-display font-bold tracking-[-0.025em] text-balance text-ink;
 }
 
 @layer base {
-  :root {
-    --section-veil: 87%;
-    transition: --section-veil 0.4s ease-in-out;
-  }
-
-  /* While the camera flies, the page steps aside so the whole screen belongs to the world. */
-  :root[data-travelling] {
-    --section-veil: 0%;
-  }
-
-  main > section > *,
-  footer {
-    transition: opacity 0.45s ease-in-out;
-  }
-
-  :root[data-travelling] main > section > *,
-  :root[data-travelling] footer {
-    opacity: 0;
-  }
-
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-espresso-deep font-sans text-charcoal antialiased;
+    @apply bg-white font-sans text-[15px] leading-relaxed text-ink antialiased;
     overflow-x: clip;
   }
 
@@ -104,23 +49,25 @@
     cursor: pointer;
   }
 
+  button:disabled {
+    cursor: not-allowed;
+  }
+
   ::selection {
-    background-color: var(--color-coffee);
-    color: var(--color-cream);
+    background-color: var(--color-calamansi);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-coffee);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 2px solid var(--color-leaf);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 
-  [data-theme='dark'] :focus-visible {
-    outline-color: var(--color-cream);
-  }
-
-  main:focus {
-    outline: none;
+  input,
+  select,
+  textarea {
+    font: inherit;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -136,4 +83,24 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+@utility btn {
+  @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors disabled:opacity-55;
+}
+
+@utility btn-primary {
+  @apply bg-leaf text-white hover:bg-leaf-dark;
+}
+
+@utility btn-ghost {
+  @apply border border-line bg-white text-ink hover:border-ink/40;
+}
+
+@utility field {
+  @apply h-11 w-full rounded-lg border border-line bg-white px-3.5 text-sm text-ink outline-none placeholder:text-ink-soft/60 focus:border-leaf focus:ring-2 focus:ring-leaf/15;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
 }
